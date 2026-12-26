@@ -39,6 +39,33 @@
       position: relative;
     }
 
+    /* Tombol Musik di pojok kiri atas */
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--wood-dark);
+      border: 2px solid var(--wood-mid);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(60, 40, 20, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .music-toggle:hover {
+      background: linear-gradient(180deg, #fffaf0 0%, #e6cea6 100%);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.96);
+    }
+
     /* Posisi karakter & transisi mulus dari tengah (besar) ke kanan (normal) */
     .character-wrapper {
       position: absolute;
@@ -74,10 +101,10 @@
       padding: 16px 24px;
       border-radius: 18px;
       font-family: 'Lora', Georgia, serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 600;
       text-align: center;
-      max-width: 280px;
+      max-width: 310px;
       margin-bottom: 18px;
       border: 3px solid var(--wood-light);
       box-shadow:
@@ -86,7 +113,6 @@
       animation: float 3.2s ease-in-out infinite;
     }
 
-    /* Ekor kotak dialog */
     .speech-bubble::before {
       content: '';
       position: absolute;
@@ -114,7 +140,7 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Tombol "Haii juga" di Scene 1 */
+    /* Area tombol "Haii juga" di Scene 1 */
     .intro-action {
       position: fixed;
       bottom: 6vh;
@@ -128,6 +154,13 @@
       opacity: 0;
       pointer-events: none;
       transform: translateX(-50%) translateY(16px);
+    }
+
+    .btn-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-ghibli {
@@ -157,7 +190,34 @@
       transform: translateY(1px) scale(0.98);
     }
 
-    /* Pop up pilihan Iya / Bukan bergaya Ghibli */
+    /* Penanda tangan menjulur ke tombol "Haii juga" */
+    .pointer-hand {
+      position: absolute;
+      right: -58px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      animation: pokeLeft 1.05s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(60, 40, 20, 0.3));
+    }
+
+    .pointer-hand svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    @keyframes pokeLeft {
+      0%, 100% {
+        transform: translate(0, -50%) rotate(-8deg);
+      }
+      50% {
+        transform: translate(-12px, -50%) rotate(-14deg);
+      }
+    }
+
+    /* Overlay Pop Up bergaya Ghibli */
     .popup-overlay {
       position: fixed;
       inset: 0;
@@ -185,16 +245,17 @@
         0 18px 40px rgba(45, 30, 15, 0.3),
         inset 0 0 0 3px rgba(255, 250, 235, 0.75);
       text-align: center;
-      max-width: 340px;
+      max-width: 360px;
       width: 100%;
     }
 
     .popup-box p {
       font-family: 'Lora', Georgia, serif;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--wood-dark);
       margin-bottom: 22px;
       font-weight: 600;
+      line-height: 1.5;
     }
 
     .btn-group {
@@ -239,8 +300,24 @@
       background: var(--terracotta-hover);
     }
 
+    .btn-ok {
+      max-width: 180px;
+      background: linear-gradient(180deg, #e7cfa8 0%, var(--wood-light) 100%);
+      color: var(--wood-dark);
+    }
+
+    .btn-ok:hover {
+      background: linear-gradient(180deg, #f0dcba 0%, #d4b28d 100%);
+    }
+
     /* Responsif untuk layar HP */
     @media (max-width: 600px) {
+      .music-toggle {
+        top: 12px;
+        left: 12px;
+        padding: 7px 12px;
+        font-size: 0.84rem;
+      }
       .character-wrapper {
         right: 2%;
       }
@@ -254,15 +331,39 @@
       .speech-bubble {
         font-size: 0.96rem;
         padding: 12px 18px;
-        max-width: 225px;
+        max-width: 240px;
       }
       .intro-action {
-        bottom: 4vh;
+        bottom: 6vh;
+      }
+      .pointer-hand {
+        right: auto;
+        top: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        animation: pokeUp 1.05s ease-in-out infinite;
+      }
+      .pointer-hand svg {
+        transform: rotate(-90deg);
+        width: 38px;
+        height: 38px;
+      }
+      @keyframes pokeUp {
+        0%, 100% {
+          transform: translate(-50%, 0);
+        }
+        50% {
+          transform: translate(-50%, -10px);
+        }
       }
     }
   </style>
 </head>
 <body>
+
+  <!-- Tombol Musik & Audio Latar -->
+  <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">Musik: Off</button>
+  <audio id="bgMusic" src="music1.mp3" loop preload="auto"></audio>
 
   <!-- Karakter dimulai dari class "intro" (agak ke tengah & lebih besar) -->
   <div class="character-wrapper intro" id="characterWrapper">
@@ -272,15 +373,34 @@
     <img src="C1.png" alt="Genjrot" class="character-img">
   </div>
 
-  <!-- Tombol "Haii juga" untuk Scene 1 -->
+  <!-- Tombol "Haii juga" + penanda tangan menjulur -->
   <div class="intro-action" id="introAction">
-    <button class="btn-ghibli" onclick="lanjutKePertanyaan()">Haii juga</button>
+    <div class="btn-wrapper">
+      <button class="btn-ghibli" onclick="lanjutKePertanyaan()">Haii juga</button>
+      <div class="pointer-hand" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path
+            d="M14 28C11.8 28 10 29.8 10 32C10 34.2 11.8 36 14 36H29L27.5 41.5C26.8 44 28.2 46.6 30.6 47.4L44.5 52C48.8 53.4 53.5 50.8 54.7 46.4L57.8 35.2C59.3 29.8 56.1 24.2 50.7 22.7L36.2 18.6C34.2 18 32.1 19.2 31.5 21.2L29.6 28H14Z"
+            fill="#faf3e0"
+            stroke="#5c4028"
+            stroke-width="3.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M36 33L48 36.5M35 40L46.5 43.2"
+            stroke="#9c7248"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+    </div>
   </div>
 
   <!-- Pop Up Pilihan Iya / Bukan -->
   <div class="popup-overlay" id="choicePopup">
     <div class="popup-box">
-      <p>Apakah kamu Cilung?</p>
+      <p>Apakah kamu Friska?</p>
       <div class="btn-group">
         <button class="btn btn-iya" onclick="handleAnswer('iya')">Iya</button>
         <button class="btn btn-bukan" onclick="handleAnswer('bukan')">Bukan</button>
@@ -288,39 +408,85 @@
     </div>
   </div>
 
+  <!-- Pop Up Konfirmasi OK menuju halaman2.html -->
+  <div class="popup-overlay" id="okPopup">
+    <div class="popup-box">
+      <p id="okPopupText">Lanjut dengarkan cerita Genjrot?</p>
+      <div class="btn-group">
+        <button class="btn btn-ok" onclick="goToHalaman2()">OK</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isMusicPlaying = false;
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggle.textContent = 'Musik: On';
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        musicToggle.textContent = 'Musik: Off';
+      } else {
+        playMusic();
+      }
+    }
+
     function lanjutKePertanyaan() {
+      playMusic();
+
       const charWrapper = document.getElementById('characterWrapper');
       const introAction = document.getElementById('introAction');
       const bubble = document.getElementById('bubbleText');
       const popup = document.getElementById('choicePopup');
 
-      // Sembunyikan tombol "Haii juga"
       introAction.classList.add('hidden');
-
-      // Geser karakter kembali ke kanan & ukuran normal
       charWrapper.classList.remove('intro');
 
-      // Ganti teks & munculkan pop up setelah karakter mulai bergeser
       setTimeout(() => {
-        bubble.textContent = 'Hai apakah kamu Cilung?';
+        bubble.textContent = 'Hai apakah kamu Friska?';
         popup.classList.add('show');
       }, 650);
     }
 
     function handleAnswer(pilihan) {
-      const popup = document.getElementById('choicePopup');
+      const choicePopup = document.getElementById('choicePopup');
+      const okPopup = document.getElementById('okPopup');
+      const okPopupText = document.getElementById('okPopupText');
       const bubble = document.getElementById('bubbleText');
 
-      popup.classList.remove('show');
+      choicePopup.classList.remove('show');
+      localStorage.setItem('genjrot_jawab_friska', pilihan);
+      localStorage.setItem('genjrot_waktu_jawab', new Date().toISOString());
 
       if (pilihan === 'iya') {
-        bubble.textContent = 'Yeay! Halo Cilung!';
-        // Kalau sudah punya halaman kedua:
-        // setTimeout(() => { window.location.href = 'halaman2.html'; }, 1200);
+        bubble.textContent = 'Wahh aku bersyukur banget jika kamu beneran friska';
+
+        setTimeout(() => {
+          bubble.textContent = 'kamu harus dengerin cerita ku';
+          okPopupText.textContent = 'Dengerin cerita Genjrot sekarang.';
+          okPopup.classList.add('show');
+        }, 1800);
       } else {
-        bubble.textContent = 'Oh, maaf aku kira Cilung!';
+        bubble.textContent = 'Tidakk kamu pasti friska, kamu harus dengerin cerita aku';
+        okPopupText.textContent = 'Tetap lanjut ke cerita Genjrot.';
+
+        setTimeout(() => {
+          okPopup.classList.add('show');
+        }, 1300);
       }
+    }
+
+    function goToHalaman2() {
+      window.location.href = 'halaman2.html';
     }
   </script>
 
