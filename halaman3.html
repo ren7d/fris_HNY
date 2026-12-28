@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Kunci — Halaman 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff5f2;
+      --parchment: #f8e3dc;
+      --crimson-dark: #5c1816;
+      --crimson-mid: #b33931;
+      --crimson-light: #e06a5b;
+      --gold: #e6b86a;
+      --leaf: #4f7a58;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      color: var(--crimson-dark);
+      background-image: url('background4.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 11, 11, 0.36);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 30;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--crimson-dark);
+      border: 2px solid var(--crimson-mid);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(24, 5, 5, 0.38);
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* ================= AMPLOP SURAT ================= */
+    .envelope-scene {
+      width: 100%;
+      max-width: 390px;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      background: linear-gradient(180deg, #c94439 0%, #9b2922 100%);
+      border: 3px solid var(--crimson-dark);
+      border-radius: 18px;
+      box-shadow: 0 20px 42px rgba(20, 4, 4, 0.5);
+      overflow: visible;
+    }
+
+    .envelope::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background:
+        linear-gradient(135deg, rgba(255, 235, 230, 0.16) 0%, transparent 48%),
+        linear-gradient(225deg, rgba(255, 235, 230, 0.16) 0%, transparent 48%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 132px;
+      background: linear-gradient(180deg, #dc5245 0%, #ad3028 100%);
+      border-bottom: 2px solid var(--crimson-dark);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s linear 0.35s;
+      z-index: 5;
+    }
+
+    .envelope-scene.open .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 96px;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #f5cf87, #c98f36 72%, #8e5f1c 100%);
+      border: 2.5px solid #6b4311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 14px rgba(25, 8, 8, 0.45);
+      z-index: 6;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-scene.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .envelope-hint {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      color: #fff3ef;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.4px;
+      z-index: 4;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-scene.open .envelope-hint {
+      opacity: 0;
+    }
+
+    /* ================= SURAT & BOX KODE YANG MUNCUL ================= */
+    .letter-code-card {
+      width: 100%;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      border: 3.5px solid var(--crimson-mid);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow:
+        0 22px 48px rgba(22, 5, 5, 0.52),
+        inset 0 0 0 2.5px rgba(255, 255, 255, 0.78);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(48px) scale(0.95);
+      max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.6s ease 0.35s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        max-height 0.75s ease 0.3s,
+        padding 0.4s ease 0.3s;
+    }
+
+    .letter-code-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      max-height: 680px;
+      pointer-events: auto;
+    }
+
+    .letter-code-card:not(.revealed) {
+      padding-top: 0;
+      padding-bottom: 0;
+      border-width: 0;
+    }
+
+    .letter-tag {
+      display: inline-block;
+      background: rgba(179, 57, 49, 0.14);
+      border: 1.5px solid var(--crimson-light);
+      color: var(--crimson-dark);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .letter-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .clue-box {
+      background: #fffaf9;
+      border: 2px dashed var(--crimson-light);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+    }
+
+    .clue-stage {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--crimson-mid);
+      margin-bottom: 4px;
+    }
+
+    .clue-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .clue-text.final-clue {
+      color: var(--crimson-mid);
+      font-size: 1.12rem;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .code-digit {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      background: #ffffff;
+      border: 2.5px solid var(--crimson-mid);
+      border-radius: 12px;
+      outline: none;
+      box-shadow: 0 4px 0 rgba(92, 24, 22, 0.25);
+    }
+
+    .code-digit:focus {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .feedback {
+      min-height: 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--crimson-mid);
+      margin-bottom: 14px;
+    }
+
+    .feedback.ok {
+      color: var(--leaf);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-open {
+      background: linear-gradient(180deg, #e04a3b 0%, var(--crimson-mid) 100%);
+      color: #fff8f6;
+      border: 2px solid var(--crimson-dark);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(92, 24, 22, 0.35);
+    }
+
+    .btn-soft {
+      background: #fff9f8;
+      color: var(--crimson-dark);
+      border: 2px solid var(--crimson-light);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .unlocked-panel {
+      display: none;
+      background: #fff9f8;
+      border: 2.5px solid var(--leaf);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .unlocked-panel.show {
+      display: block;
+    }
+
+    .unlocked-panel p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    #keyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+
+    @media (max-width: 560px) {
+      .envelope {
+        height: 205px;
+      }
+      .code-inputs {
+        gap: 4px;
+      }
+      .code-digit {
+        width: 34px;
+        height: 48px;
+        font-size: 1.15rem;
+        border-radius: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()">Musik: Off</button>
+  <audio id="bgMusic" src="music2.mp3" loop preload="auto"></audio>
+
+  <video id="transitionVideo" src="Video_transisi1.mp4" muted playsinline preload="auto" style="display:none;"></video>
+  <canvas id="keyCanvas"></canvas>
+
+  <main class="stage">
+    <div class="envelope-scene" id="envelopeScene" onclick="openLetterEnvelope()" role="button" tabindex="0" aria-label="Buka amplop surat">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">🌹</div>
+        <div class="envelope-hint">Ketuk suratnya untuk membuka kotak kode</div>
+      </div>
+    </div>
+
+    <section class="letter-code-card" id="letterCodeCard" aria-live="polite">
+      <div class="letter-tag">Surat Terbuka • Kunci 8 Digit</div>
+      <h1 class="letter-title">Masukkan Kode Rahasia</h1>
+
+      <div class="clue-box">
+        <div class="clue-stage" id="clueStage">Petunjuk 1</div>
+        <p class="clue-text" id="clueText">Kebun ini baru mekar saat satu siaran pertama kali mengudara.</p>
+      </div>
+
+      <div class="code-inputs" id="codeInputs">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 1">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 2">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 3">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 4">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 5">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 6">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 7">
+        <input class="code-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 8">
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions">
+        <button class="btn-open" type="button" onclick="verifyCode()">Buka Isi Surat</button>
+        <button class="btn-soft" type="button" onclick="nextClueManual()">Clue Berikutnya</button>
+        <button class="btn-soft" type="button" onclick="replayEnvelope()">Lipat Surat Lagi</button>
+      </div>
+
+      <div class="unlocked-panel" id="unlockedPanel">
+        <p>Kodenya cocok. Surat ditutup dan transisi menuju halaman 5 dimulai...</p>
+        <a class="btn-soft" href="halaman3.html">‹ Kembali ke Kebun</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CORRECT_CODE = '11182025';
+    const NEXT_PAGE = 'halaman5.html';
+
+    const clues = [
+      { stage: 'Petunjuk 1', text: 'Kebun ini baru mekar saat satu siaran pertama kali mengudara.', final: false },
+      { stage: 'Petunjuk 2', text: 'Delapan angka yang menyusun hari pertama layar itu menyala—bukan tanggal hari ini.', final: false },
+      { stage: 'Petunjuk 3', text: 'Gabungan bulan, tanggal, dan tahun dari awal perjalanannya (format MMDDYYYY).', final: false },
+      { stage: 'Petunjuk Terakhir', text: 'HARI PERTAMA KAMU MEMULAI STREAM', final: true }
+    ];
+
+    let attemptCount = 0;
+    let clueIdx = 0;
+    let envelopeOpened = false;
+    let isTransitioning = false;
+
+    const envelopeScene = document.getElementById('envelopeScene');
+    const letterCodeCard = document.getElementById('letterCodeCard');
+    const digits = Array.from(document.querySelectorAll('.code-digit'));
+    const codeInputsWrap = document.getElementById('codeInputs');
+    const clueStage = document.getElementById('clueStage');
+    const clueText = document.getElementById('clueText');
+    const feedback = document.getElementById('feedback');
+    const unlockedPanel = document.getElementById('unlockedPanel');
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isMusicPlaying = false;
+
+    function playMusicOnce() {
+      if (isMusicPlaying) return;
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggle.textContent = 'Musik: On';
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        musicToggle.textContent = 'Musik: Off';
+      } else {
+        bgMusic.play().then(() => {
+          isMusicPlaying = true;
+          musicToggle.textContent = 'Musik: On';
+        }).catch(() => {});
+      }
+    }
+
+    function renderClue() {
+      const c = clues[Math.min(clueIdx, clues.length - 1)];
+      clueStage.textContent = c.stage;
+      clueText.textContent = c.text;
+      clueText.classList.toggle('final-clue', c.final);
+    }
+
+    function openLetterEnvelope() {
+      playMusicOnce();
+      if (envelopeOpened || isTransitioning) return;
+      envelopeOpened = true;
+      envelopeScene.classList.add('open');
+      setTimeout(() => {
+        letterCodeCard.classList.add('revealed');
+        digits[0].focus();
+      }, 360);
+    }
+
+    function replayEnvelope() {
+      if (isTransitioning) return;
+      envelopeOpened = false;
+      unlockedPanel.classList.remove('show');
+      feedback.textContent = '';
+      feedback.classList.remove('ok');
+      letterCodeCard.classList.remove('revealed');
+      setTimeout(() => {
+        envelopeScene.classList.remove('open');
+      }, 240);
+    }
+
+    function closeEnvelopeForTransition() {
+      unlockedPanel.classList.remove('show');
+      letterCodeCard.classList.remove('revealed');
+      envelopeOpened = false;
+
+      setTimeout(() => {
+        envelopeScene.classList.remove('open');
+      }, 260);
+    }
+
+    function nextClueManual() {
+      if (clueIdx < clues.length - 1) {
+        clueIdx += 1;
+        renderClue();
+      }
+    }
+
+    digits.forEach((input, i) => {
+      input.addEventListener('input', () => {
+        const clean = input.value.replace(/\D/g, '');
+        if (clean.length > 1) {
+          clean.slice(0, digits.length).split('').forEach((ch, offset) => {
+            const target = digits[i + offset];
+            if (target) target.value = ch;
+          });
+          const nextFocus = digits[Math.min(i + clean.length, digits.length - 1)];
+          nextFocus.focus();
+          return;
+        }
+        input.value = clean.slice(0, 1);
+        if (input.value && i < digits.length - 1) digits[i + 1].focus();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && i > 0) digits[i - 1].focus();
+        if (e.key === 'Enter') verifyCode();
+      });
+    });
+
+    function playGreenTransitionAndGo(nextUrl) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      const video = document.getElementById('transitionVideo');
+      const canvas = document.getElementById('keyCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const scale = 0.65;
+      const cw = Math.max(320, Math.floor(window.innerWidth * scale));
+      const ch = Math.max(240, Math.floor(window.innerHeight * scale));
+      canvas.width = cw;
+      canvas.height = ch;
+      canvas.style.display = 'block';
+
+      let finished = false;
+      const goNext = () => {
+        if (finished) return;
+        finished = true;
+        window.location.href = nextUrl;
+      };
+
+      const safetyTimer = setTimeout(goNext, 9000);
+
+      function drawKeyedFrame() {
+        if (finished) return;
+        if (video.ended) {
+          clearTimeout(safetyTimer);
+          canvas.style.display = 'none';
+          goNext();
+          return;
+        }
+
+        if (video.readyState >= 2) {
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.drawImage(video, 0, 0, cw, ch);
+
+          const img = ctx.getImageData(0, 0, cw, ch);
+          const d = img.data;
+
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i];
+            const g = d[i + 1];
+            const b = d[i + 2];
+            const greenDominance = g - Math.max(r, b);
+
+            if (g > 75 && greenDominance > 38) {
+              d[i + 3] = 0;
+            } else if (g > 60 && greenDominance > 20) {
+              const t = (greenDominance - 20) / 18;
+              d[i + 3] = Math.round(d[i + 3] * (1 - t));
+            }
+          }
+
+          ctx.putImageData(img, 0, 0);
+        }
+
+        requestAnimationFrame(drawKeyedFrame);
+      }
+
+      video.addEventListener('ended', () => {
+        clearTimeout(safetyTimer);
+        canvas.style.display = 'none';
+        goNext();
+      }, { once: true });
+
+      video.addEventListener('error', () => {
+        clearTimeout(safetyTimer);
+        canvas.style.display = 'none';
+        goNext();
+      }, { once: true });
+
+      video.currentTime = 0;
+      video.play().then(() => {
+        requestAnimationFrame(drawKeyedFrame);
+      }).catch(() => {
+        clearTimeout(safetyTimer);
+        canvas.style.display = 'none';
+        goNext();
+      });
+    }
+
+    function verifyCode() {
+      if (isTransitioning) return;
+
+      const code = digits.map((d) => d.value).join('');
+      if (code.length < 8) {
+        feedback.textContent = 'Isi 8 digit kodenya dulu.';
+        return;
+      }
+
+      if (code === CORRECT_CODE) {
+        feedback.textContent = 'Kode benar! Surat ditutup...';
+        feedback.classList.add('ok');
+        localStorage.setItem('genjrot_halaman4_unlocked', 'true');
+
+        closeEnvelopeForTransition();
+        setTimeout(() => {
+          playGreenTransitionAndGo(NEXT_PAGE);
+        }, 950);
+        return;
+      }
+
+      attemptCount += 1;
+      if (attemptCount >= 5) clueIdx = 3;
+      else if (attemptCount >= 3) clueIdx = 2;
+      else if (attemptCount >= 2) clueIdx = 1;
+      renderClue();
+
+      feedback.classList.remove('ok');
+      feedback.textContent = attemptCount >= 5
+        ? 'Belum tepat—lihat petunjuk terakhir di atas.'
+        : `Belum tepat (${attemptCount}x percobaan).`;
+
+      codeInputsWrap.classList.remove('shake');
+      void codeInputsWrap.offsetWidth;
+      codeInputsWrap.classList.add('shake');
+      digits.forEach((d) => { d.value = ''; });
+      digits[0].focus();
+    }
+
+    envelopeScene.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetterEnvelope();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderClue();
+      document.addEventListener('pointerdown', playMusicOnce, { once: true });
+    });
+  </script>
+
+</body>
+</html>

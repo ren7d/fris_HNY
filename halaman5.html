@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Genjrot — Halaman 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff5f2;
+      --parchment: #f8e3dc;
+      --crimson-dark: #5c1816;
+      --crimson-mid: #b33931;
+      --crimson-light: #e06a5b;
+      --leaf: #4f7a58;
+      --gold: #e6b86a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      color: var(--crimson-dark);
+      background-image: url('background4.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 10, 10, 0.44);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 30;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--crimson-dark);
+      border: 2px solid var(--crimson-mid);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(24, 5, 5, 0.4);
+    }
+
+    .pet-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      border: 4px solid var(--crimson-mid);
+      border-radius: 28px;
+      padding: 24px 22px;
+      box-shadow:
+        0 24px 54px rgba(22, 5, 5, 0.55),
+        inset 0 0 0 2.5px rgba(255, 255, 255, 0.78);
+    }
+
+    .pet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pet-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.48rem;
+    }
+
+    .mood-badge {
+      background: var(--crimson-mid);
+      color: #fff7f5;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #fffaf9;
+      border: 2px solid var(--crimson-light);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f2d3cd;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .fill-hunger { background: #d9483b; }
+    .fill-happy { background: #e09f3e; }
+    .fill-energy { background: #4f7a58; }
+
+    .room-stage {
+      position: relative;
+      height: 270px;
+      border-radius: 22px;
+      border: 3px solid var(--crimson-light);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.72), transparent 55%),
+        linear-gradient(180deg, #ffe7e3 0%, #f5c3bc 68%, #d98d82 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .room-stage.sleeping::after {
+      content: 'zzz';
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 14, 24, 0.56);
+      color: #fff5e4;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 2rem;
+      font-style: italic;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 20px 26px;
+    }
+
+    .pet-avatar {
+      max-height: 165px;
+      width: auto;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 16px rgba(92, 24, 22, 0.25));
+    }
+
+    .pet-avatar.bounce {
+      transform: translateY(-16px) scale(1.06);
+    }
+
+    .pet-bubble {
+      margin-top: 8px;
+      background: #fffaf9;
+      border: 2px solid var(--crimson-mid);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      max-width: 92%;
+      text-align: center;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatUp 0.9s ease forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-68px) scale(1.25); }
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-action {
+      background: linear-gradient(180deg, #e04a3b 0%, var(--crimson-mid) 100%);
+      color: #fff8f6;
+      border: 2px solid var(--crimson-dark);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(92, 24, 22, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-action:active {
+      transform: translateY(2px);
+    }
+
+    .btn-action.secondary {
+      background: linear-gradient(180deg, #64916e 0%, var(--leaf) 100%);
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: #fff9f8;
+      color: var(--crimson-dark);
+      border: 2px solid var(--crimson-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      margin-top: 16px;
+      background: #fffaf9;
+      border: 2.5px solid var(--crimson-light);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--crimson-mid);
+      margin-bottom: 10px;
+    }
+
+    .chat-log {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      max-width: 86%;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--crimson-mid);
+      color: #fff8f6;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #ffe7e3;
+      color: var(--crimson-dark);
+      border: 1.5px solid var(--crimson-light);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: #fff4f2;
+      color: var(--crimson-dark);
+      border: 1.5px solid var(--crimson-light);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #ffd9d2;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--crimson-light);
+      background: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.94rem;
+      color: var(--crimson-dark);
+    }
+
+    .chat-send {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--crimson-dark);
+      background: var(--crimson-mid);
+      color: #fff8f6;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid,
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .room-stage {
+        height: 235px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()">Musik: Off</button>
+  <audio id="bgMusic" src="music2.mp3" loop preload="auto"></audio>
+
+  <main class="pet-card">
+    <div class="pet-header">
+      <h1 class="pet-title">Kebun Pou: Genjrot</h1>
+      <div class="mood-badge" id="moodBadge">Mood: Hangat</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label"><span>🍅 Kenyang</span><span id="hungerVal">75</span></div>
+        <div class="bar-track"><div class="bar-fill fill-hunger" id="hungerBar" style="width:75%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>🌹 Senang</span><span id="happyVal">80</span></div>
+        <div class="bar-track"><div class="bar-fill fill-happy" id="happyBar" style="width:80%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>✨ Energi</span><span id="energyVal">70</span></div>
+        <div class="bar-track"><div class="bar-fill fill-energy" id="energyBar" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <div class="room-stage" id="roomStage" onclick="petTap()">
+      <img src="C1.png" alt="Genjrot" class="pet-avatar" id="petAvatar">
+      <div class="pet-bubble" id="petBubble">Tap aku buat main atau kasih tomat!</div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn-action" type="button" onclick="feedPet()">🍅 Kasih Tomat</button>
+      <button class="btn-action" type="button" onclick="playPet()">🌹 Ajak Main</button>
+      <button class="btn-action secondary" type="button" id="sleepBtn" onclick="toggleSleep()">🌙 Tidur</button>
+    </div>
+
+    <div class="footer-bar">
+      <a class="btn-link" href="halaman4.html">‹ Kembali ke Surat</a>
+      <button class="btn-link" type="button" onclick="resetPet()">Reset Stat</button>
+      <a class="btn-link" href="index.html">Ke Awal</a>
+    </div>
+
+    <section class="chat-box" aria-label="Obrolan Genjrot">
+      <div class="chat-header">
+        <span>🐇 Ngobrol sama Genjrot</span>
+        <button type="button" class="chip-btn" onclick="clearGenjrotChat()">Bersihkan</button>
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" onclick="sendQuickChat('Kamu laper nggak?')">Kamu laper nggak?</button>
+        <button type="button" class="chip-btn" onclick="sendQuickChat('Cerita soal surat hihu')">Surat HIHU</button>
+        <button type="button" class="chip-btn" onclick="sendQuickChat('Kodenya apaan sih?')">Kode 11182025</button>
+        <button type="button" class="chip-btn" onclick="sendQuickChat('Gombalin dong')">Gombalin dong</button>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+
+      <form class="chat-form" id="chatForm">
+        <input class="chat-input" id="chatInput" type="text" maxlength="160" placeholder="Ketik sesuatu buat Genjrot...">
+        <button class="chat-send" type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Isi URL Cloudflare Worker kamu di sini untuk mengaktifkan AI bebas
+    const GENJROT_AI_URL = 'https://curly-king-983c.rendradwi395.workers.dev/';
+
+    const STORAGE_KEY = 'genjrot_pou_state_v1';
+    const CHAT_STORAGE_KEY = 'genjrot_chat_log_v1';
+    const defaultState = { hunger: 75, happy: 80, energy: 70, sleeping: false };
+    let state = { ...defaultState };
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isMusicPlaying = false;
+
+    const chatLogEl = document.getElementById('chatLog');
+    const chatFormEl = document.getElementById('chatForm');
+    const chatInputEl = document.getElementById('chatInput');
+
+    function playMusicOnce() {
+      if (isMusicPlaying) return;
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggle.textContent = 'Musik: On';
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        musicToggle.textContent = 'Musik: Off';
+      } else {
+        bgMusic.play().then(() => {
+          isMusicPlaying = true;
+          musicToggle.textContent = 'Musik: On';
+        }).catch(() => {});
+      }
+    }
+
+    function clamp(v) {
+      return Math.max(0, Math.min(100, Math.round(v)));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function spawnFloat(emoji) {
+      const stage = document.getElementById('roomStage');
+      const el = document.createElement('span');
+      el.className = 'float-item';
+      el.textContent = emoji;
+      el.style.left = `${24 + Math.random() * 52}%`;
+      el.style.top = `${52 + Math.random() * 18}%`;
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+
+    function bounceAvatar() {
+      const av = document.getElementById('petAvatar');
+      av.classList.remove('bounce');
+      void av.offsetWidth;
+      av.classList.add('bounce');
+      setTimeout(() => av.classList.remove('bounce'), 280);
+    }
+
+    function renderStats() {
+      document.getElementById('hungerVal').textContent = state.hunger;
+      document.getElementById('happyVal').textContent = state.happy;
+      document.getElementById('energyVal').textContent = state.energy;
+
+      document.getElementById('hungerBar').style.width = `${state.hunger}%`;
+      document.getElementById('happyBar').style.width = `${state.happy}%`;
+      document.getElementById('energyBar').style.width = `${state.energy}%`;
+
+      const stage = document.getElementById('roomStage');
+      const sleepBtn = document.getElementById('sleepBtn');
+      stage.classList.toggle('sleeping', state.sleeping);
+      sleepBtn.textContent = state.sleeping ? '☀️ Bangunkan' : '🌙 Tidur';
+
+      const avg = (state.hunger + state.happy + state.energy) / 3;
+      const moodBadge = document.getElementById('moodBadge');
+      if (state.sleeping) moodBadge.textContent = 'Mood: Lagi Bobo';
+      else if (avg >= 75) moodBadge.textContent = 'Mood: Ceria Pol';
+      else if (avg >= 45) moodBadge.textContent = 'Mood: Hangat';
+      else moodBadge.textContent = 'Mood: Butuh Perhatian';
+    }
+
+    function setBubble(text) {
+      document.getElementById('petBubble').textContent = text;
+    }
+
+    function feedPet() {
+      playMusicOnce();
+      if (state.sleeping) return setBubble('Bangunin dulu sebelum makan tomat.');
+      state.hunger = clamp(state.hunger + 18);
+      state.happy = clamp(state.happy + 5);
+      spawnFloat('🍅');
+      bounceAvatar();
+      setBubble('Nyam! Tomat kebun merahnya manis.');
+      saveState();
+      renderStats();
+    }
+
+    function playPet() {
+      playMusicOnce();
+      if (state.sleeping) return setBubble('Lagi tidur, jangan diganggu dulu.');
+      if (state.energy < 10) return setBubble('Capek banget, tidur dulu yuk.');
+      state.happy = clamp(state.happy + 18);
+      state.energy = clamp(state.energy - 10);
+      state.hunger = clamp(state.hunger - 5);
+      spawnFloat('🌹');
+      bounceAvatar();
+      setBubble('Asik! Mawar merahnya bikin semangat.');
+      saveState();
+      renderStats();
+    }
+
+    function toggleSleep() {
+      playMusicOnce();
+      state.sleeping = !state.sleeping;
+      setBubble(state.sleeping ? 'Zzz... energi mulai terisi.' : 'Selamat pagi! Siap main lagi.');
+      saveState();
+      renderStats();
+    }
+
+    function petTap() {
+      playMusicOnce();
+      if (state.sleeping) return;
+      state.happy = clamp(state.happy + 4);
+      spawnFloat('❤️');
+      bounceAvatar();
+      setBubble('Hehe, genjrot seneng di-tap.');
+      saveState();
+      renderStats();
+    }
+
+    function resetPet() {
+      state = { ...defaultState };
+      saveState();
+      renderStats();
+      setBubble('Stat direset ke awal.');
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function appendChatBubble(sender, text, persist = true) {
+      if (!chatLogEl) return;
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatLogEl.appendChild(div);
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+
+      if (persist) {
+        const history = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+        history.push({ sender, text });
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(history.slice(-30)));
+      }
+    }
+
+    function generateFallbackReply(rawText) {
+      const msg = rawText.toLowerCase().trim();
+      if (state.sleeping) return 'Hoamm... mataku udah setengah kebalik, bangunin dulu ya.';
+      if (state.hunger < 30) return 'Perutku bunyi nih, kasih tomat dulu dong.';
+      if (msg.includes('laper') || msg.includes('makan') || msg.includes('tomat')) {
+        return `Kenyangku ${state.hunger}/100. Tomat kebun merah selalu bikin semangat.`;
+      }
+      if (msg.includes('lili') || msg.includes('surat') || msg.includes('hihu')) {
+        return 'HIHUU!! Suratnya sempat kebalik, tapi isinya tetap hangat.';
+      }
+      if (msg.includes('1118') || msg.includes('kode') || msg.includes('stream')) {
+        return '11182025 tuh hari pertama mulai stream yang susah dilupain.';
+      }
+      return pickRandom([
+        `Aku dengerin kok soal "${rawText}". Coba cek lagi koneksi AI-nya kalau mau jawab lebih bebas.`,
+        `Mood-ku ${state.happy}/100, tetap santai aja ya.`
+      ]);
+    }
+
+    async function fetchGenjrotAIReply(userText) {
+      const history = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+      if (!GENJROT_AI_URL) return generateFallbackReply(userText);
+
+      try {
+        const res = await fetch(GENJROT_AI_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: userText,
+            history,
+            pouState: state,
+          }),
+        });
+        const data = await res.json();
+        if (data && typeof data.reply === 'string' && data.reply.trim()) {
+          return data.reply.trim();
+        }
+      } catch (_) {}
+
+      return generateFallbackReply(userText);
+    }
+
+    async function sendQuickChat(text) {
+      playMusicOnce();
+      appendChatBubble('user', text);
+
+      const thinkingId = `thinking-${Date.now()}`;
+      const thinkingDiv = document.createElement('div');
+      thinkingDiv.className = 'msg bot';
+      thinkingDiv.id = thinkingId;
+      thinkingDiv.textContent = 'Genjrot lagi mikir...';
+      chatLogEl.appendChild(thinkingDiv);
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+
+      const reply = await fetchGenjrotAIReply(text);
+
+      const el = document.getElementById(thinkingId);
+      if (el) el.remove();
+
+      appendChatBubble('bot', reply);
+      setBubble(reply);
+    }
+
+    function clearGenjrotChat() {
+      localStorage.removeItem(CHAT_STORAGE_KEY);
+      if (chatLogEl) chatLogEl.innerHTML = '';
+      appendChatBubble('bot', 'Log obrolan dibersihkan. Mulai lagi yuk!');
+    }
+
+    if (chatFormEl) {
+      chatFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatInputEl.value.trim();
+        if (!text) return;
+        chatInputEl.value = '';
+        sendQuickChat(text);
+      });
+    }
+
+    setInterval(() => {
+      if (state.sleeping) {
+        state.energy = clamp(state.energy + 6);
+        state.hunger = clamp(state.hunger - 2);
+      } else {
+        state.hunger = clamp(state.hunger - 2);
+        state.happy = clamp(state.happy - 2);
+        state.energy = clamp(state.energy - 1);
+      }
+      saveState();
+      renderStats();
+    }, 6000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) state = { ...defaultState, ...saved };
+      renderStats();
+
+      const history = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+      if (history.length === 0) {
+        appendChatBubble('bot', 'Halo! Aku Genjrot. Tanya apa aja atau ajak main!', false);
+      } else {
+        history.forEach((item) => appendChatBubble(item.sender, item.text, false));
+      }
+
+      document.addEventListener('pointerdown', playMusicOnce, { once: true });
+    });
+  </script>
+</body>
+</html>
