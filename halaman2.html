@@ -18,6 +18,8 @@
       --sage-hover: #648268;
       --terracotta: #c97a63;
       --terracotta-hover: #b2654f;
+      --red-letter: #b8332a;
+      --red-letter-dark: #7d1e18;
     }
 
     * {
@@ -248,6 +250,127 @@
       -webkit-user-drag: none;
     }
 
+    /* Slide 18: Surat Merah Interaktif */
+    .slide.red-letter-frame {
+      min-height: 440px;
+      background: radial-gradient(circle at top, #fff5ee 0%, #f3decb 100%);
+      padding: 22px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .red-letter-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--red-letter-dark);
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .red-letter-stage {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      min-height: 290px;
+      border-radius: 22px;
+      border: 3px solid var(--red-letter-dark);
+      background: linear-gradient(160deg, #d84b3f 0%, var(--red-letter) 58%, var(--red-letter-dark) 100%);
+      color: #fff6ee;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 28px rgba(92, 24, 22, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-card.shake {
+      animation: letterShake 0.32s ease;
+    }
+
+    @keyframes letterShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3deg) scale(1.02); }
+      75% { transform: rotate(3deg) scale(1.02); }
+    }
+
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f2cf8b 0%, #c88b3a 75%, #8f5c1e 100%);
+      border: 3px solid #fff2d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .envelope-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .envelope-sub {
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .letter-gallery-box {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .letter-gallery-box.opened {
+      display: flex;
+    }
+
+    .letter-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid var(--red-letter);
+      background: #ead4c8;
+      box-shadow: 0 10px 24px rgba(92, 24, 22, 0.24);
+    }
+
+    .letter-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .letter-hint {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--red-letter-dark);
+      background: rgba(255, 248, 242, 0.9);
+      border: 1.5px solid #dfa89b;
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+
     .slider-controls {
       display: flex;
       justify-content: space-between;
@@ -353,7 +476,7 @@
         0 18px 40px rgba(35, 22, 12, 0.38),
         inset 0 0 0 3px rgba(255, 250, 235, 0.8);
       text-align: center;
-      max-width: 380px;
+      max-width: 390px;
       width: 100%;
     }
 
@@ -362,18 +485,8 @@
       font-size: 1.12rem;
       font-weight: 600;
       color: var(--wood-dark);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.5;
-    }
-
-    .popup-tease {
-      font-family: 'Quicksand', sans-serif !important;
-      font-size: 0.92rem !important;
-      font-weight: 700 !important;
-      opacity: 0.88;
-      margin-top: -12px !important;
-      margin-bottom: 18px !important;
-      min-height: 20px;
     }
 
     .popup-actions {
@@ -382,7 +495,7 @@
       gap: 12px;
       justify-content: center;
       align-items: center;
-      min-height: 54px;
+      min-height: 50px;
     }
 
     .btn-popup {
@@ -456,6 +569,9 @@
         border-radius: 10px;
         border-width: 2px;
       }
+      .red-letter-heading {
+        font-size: 1.32rem;
+      }
       .btn-nav {
         padding: 9px 14px;
         font-size: 0.9rem;
@@ -473,7 +589,6 @@
 </head>
 <body>
 
-  <!-- Tombol Musik & Audio Latar -->
   <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">Musik: Off</button>
   <audio id="bgMusic" src="music2.mp3" loop preload="auto"></audio>
   <audio id="slide6Music" src="music_slide6.mp3" preload="auto"></audio>
@@ -482,16 +597,14 @@
   <main class="storybook-container">
     <div class="story-header">
       <div class="story-title">Cerita dari Genjrot</div>
-      <div class="slide-counter" id="slideCounter">1 / 17</div>
+      <div class="slide-counter" id="slideCounter">1 / 18</div>
     </div>
 
     <div class="slider-viewport" id="sliderViewport">
       <div class="slider-track" id="sliderTrack">
         <!-- Slide 1 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto1.png" alt="Bagian 1">
-          </div>
+          <div class="slide-image-wrap"><img src="foto1.png" alt="Bagian 1"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 1</div>
             <p class="caption-text">Di sebuah desa kecil yang tenang......</p>
@@ -500,9 +613,7 @@
 
         <!-- Slide 2 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto2.png" alt="Bagian 2">
-          </div>
+          <div class="slide-image-wrap"><img src="foto2.png" alt="Bagian 2"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 2</div>
             <p class="caption-text">ada satu rumah kayu di tengah hutan yang selalu menjadi bahan gosipan para kawanan kelinci. Pintunya jarang sekali terbuka, tirainya rapat seperti benteng rahasia</p>
@@ -511,9 +622,7 @@
 
         <!-- Slide 3 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto3.png" alt="Bagian 3">
-          </div>
+          <div class="slide-image-wrap"><img src="foto3.png" alt="Bagian 3"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 3</div>
             <p class="caption-text">Kelinci kelinci desa sempat mengira di dalamnya tinggal seorang penyihir hebat. Tapi setelah diselidiki, penghuninya ternyata cuma seorang gadis bernama LILI</p>
@@ -522,9 +631,7 @@
 
         <!-- Slide 4 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto4.png" alt="Bagian 4">
-          </div>
+          <div class="slide-image-wrap"><img src="foto4.png" alt="Bagian 4"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 4</div>
             <p class="caption-text">Konon katanya, dia sengaja mengunci diri bukan karena benci dunia luar, tapi demi menjaga keselamatan hewan2 disana</p>
@@ -533,9 +640,7 @@
 
         <!-- Slide 5 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto5.png" alt="Bagian 5">
-          </div>
+          <div class="slide-image-wrap"><img src="foto5.png" alt="Bagian 5"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 5</div>
             <p class="caption-text">Menurut rumor yang beredar, siapa pun yang tidak sengaja berpapasan dengannya langsung kena efek samping aneh. Pernah suatu pagi, ada seekor ayam jago yang mengintip dari pagar waktu dia sedang menjemur bantal; saking syoknya, ayam itu keselek dan mendadak bertelur di tempat.</p>
@@ -544,9 +649,7 @@
 
         <!-- Slide 6 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto6.png" alt="Bagian 6">
-          </div>
+          <div class="slide-image-wrap"><img src="foto6.png" alt="Bagian 6"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 6</div>
             <p class="caption-text">Bahkan seekor Kelinci yg sedang nyanyi lagu seto pun langsung pura-pura kena stroke ringan karena tak sengaja melihat bayangannya gadis itu dari jarak lima puluh meter, dia kaget karena bingung mau menyapa pakai bahasa apa</p>
@@ -555,9 +658,7 @@
 
         <!-- Slide 7 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto7.png" alt="Bagian 7">
-          </div>
+          <div class="slide-image-wrap"><img src="foto7.png" alt="Bagian 7"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 7</div>
             <p class="caption-text">Merasa tidak enak hati dengan kesehatan warga dan populasi unggas yang terganggu, LILI si gadis itu memilih bertahan di dalam benteng nyamannya.</p>
@@ -566,9 +667,7 @@
 
         <!-- Slide 8 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto8.png" alt="Bagian 8">
-          </div>
+          <div class="slide-image-wrap"><img src="foto8.png" alt="Bagian 8"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 8</div>
             <p class="caption-text">Sampai suatu sore, seekor burung pipit nekat mengetuk kaca jendelanya. LILI mengintip sedikit, takut burung itu ikut jatuh pingsan.</p>
@@ -577,9 +676,7 @@
 
         <!-- Slide 9 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto9.png" alt="Bagian 9">
-          </div>
+          <div class="slide-image-wrap"><img src="foto9.png" alt="Bagian 9"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 9</div>
             <p class="caption-text">Tapi ternyata tidak. Begitu jendela terbuka sejengkal, angin sore langsung menyerbu masuk, langit yang tadinya mendung berubah jadi hangat</p>
@@ -588,9 +685,7 @@
 
         <!-- Slide 10 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto10.png" alt="Bagian 10">
-          </div>
+          <div class="slide-image-wrap"><img src="foto10.png" alt="Bagian 10"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 10</div>
             <p class="caption-text">dan ayam-ayam di halaman belakang? Mereka aman-aman saja, bahkan sekarang jadi lebih semangat berkokok.</p>
@@ -599,9 +694,7 @@
 
         <!-- Slide 11 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto11.png" alt="Bagian 11">
-          </div>
+          <div class="slide-image-wrap"><img src="foto11.png" alt="Bagian 11"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 11</div>
             <p class="caption-text">Lalu datanglah satu kelinci, dengan membawa seutas surat</p>
@@ -610,9 +703,7 @@
 
         <!-- Slide 12 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto12.png" alt="Bagian 12">
-          </div>
+          <div class="slide-image-wrap"><img src="foto12.png" alt="Bagian 12"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 12</div>
             <p class="caption-text">Gadis itu pun membuka surat nya</p>
@@ -621,9 +712,7 @@
 
         <!-- Slide 13 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto13.png" alt="Bagian 13">
-          </div>
+          <div class="slide-image-wrap"><img src="foto13.png" alt="Bagian 13"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 13</div>
             <p class="caption-text">HIHUU !!</p>
@@ -632,9 +721,7 @@
 
         <!-- Slide 14 -->
         <article class="slide">
-          <div class="slide-image-wrap">
-            <img src="foto14.png" alt="Bagian 14">
-          </div>
+          <div class="slide-image-wrap"><img src="foto14.png" alt="Bagian 14"></div>
           <div class="story-caption">
             <div class="caption-tag">Bagian 14</div>
             <p class="caption-text">eh ternyata gadis itu salah buka, isi surat nya ada dibagian belakang!</p>
@@ -668,6 +755,25 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
             <p class="caption-text">Dan di penghujung senja itu, Lili pun mengakhiri tahun 2026 dengan senyuman tenang di balik jendelanya. Di luar sana, seekor kelinci kecil diam-diam menatap ke arah cahaya kamarnya, berdoa semoga Lili mengawali tahun 2027 dengan lebih banyak tawa, ketenangan, dan senyuman-senyuman baru.</p>
           </div>
         </article>
+
+        <!-- Slide 18: Surat Merah Interaktif (foto18a.png s/d foto18f.png) -->
+        <article class="slide red-letter-frame">
+          <h2 class="red-letter-heading">Goodbye 2026</h2>
+          <div class="red-letter-stage" id="redLetterStage" onclick="handleRedLetterTap()">
+            <div class="envelope-card" id="envelopeCard">
+              <div class="wax-seal">💌</div>
+              <div class="envelope-title">Surat Merah untuk Friska</div>
+              <div class="envelope-sub" id="envelopeTapText">Tap-tap amplopnya sampai kebuka (0 / 3)</div>
+            </div>
+
+            <div class="letter-gallery-box" id="letterGalleryBox">
+              <div class="letter-photo-wrap">
+                <img id="letterPhotoImg" src="foto18a.png" alt="Foto surat merah">
+              </div>
+              <div class="letter-hint" id="letterPhotoHint">Foto 1 / 6 — Tap untuk foto berikutnya</div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
 
@@ -690,20 +796,28 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
     </div>
   </div>
 
-  <!-- Pop up konfirmasi sebelum ke halaman 3 di slide 17 -->
+  <!-- Pop up perintah klik tombol "Selanjutnya" setelah foto18f.png -->
   <div class="popup-overlay" id="nextPagePopup">
     <div class="popup-box">
-      <p id="nextPopupQuestion">Eh, masih ada satu hal kecil lagi nih dari aku. Mau lihat nggak?</p>
-      <p class="popup-tease" id="nextPopupTease"></p>
-      <div class="popup-actions" id="nextPopupActions">
-        <button class="btn-popup btn-open-letter" id="btnYesNext" type="button" onclick="confirmGoHalaman3()" style="display: none;">Iya, mau!</button>
-        <button class="btn-popup btn-cancel-letter" id="btnNoNext" type="button" onclick="teaseNoButton()">Nggak</button>
+      <p>Foto terakhir surat merahnya udah kebuka. Klik tombol <strong>Selanjutnya</strong> buat lanjut ke halaman 3.</p>
+      <div class="popup-actions">
+        <button class="btn-popup btn-open-letter" type="button" onclick="confirmGoHalaman3()">Selanjutnya</button>
+        <button class="btn-popup btn-cancel-letter" type="button" onclick="closeNextPagePopup()">Tutup</button>
       </div>
     </div>
   </div>
 
   <script>
     const SLIDE_6_INDEX = 5;
+    const LETTER_PHOTOS = [
+      'foto18a.png',
+      'foto18b.png',
+      'foto18c.png',
+      'foto18d.png',
+      'foto18e.png',
+      'foto18f.png',
+    ];
+    const ENVELOPE_TAPS_NEEDED = 3;
 
     const bgMusic = document.getElementById('bgMusic');
     const slide6Music = document.getElementById('slide6Music');
@@ -715,6 +829,11 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
 
     let isMusicPlaying = false;
     let pausedBgForSlide6 = false;
+
+    let envelopeTaps = 0;
+    let letterOpened = false;
+    let letterPhotoIndex = 0;
+    let finishedAllLetterPhotos = false;
 
     function playMusicOnce() {
       if (currentIndex === SLIDE_6_INDEX) {
@@ -789,6 +908,11 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      LETTER_PHOTOS.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+
       bgMusic.play().then(() => {
         isMusicPlaying = true;
         musicToggle.textContent = 'Musik: On';
@@ -830,7 +954,7 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       prevBtn.disabled = currentIndex === 0;
 
       if (currentIndex === totalSlides - 1) {
-        nextBtn.textContent = 'Lanjut →';
+        nextBtn.textContent = 'Selanjutnya →';
         nextBtn.classList.add('btn-next-page');
       } else {
         nextBtn.textContent = 'Berikutnya ›';
@@ -843,6 +967,57 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
         playHihuSound();
       }
       prevIndex = currentIndex;
+    }
+
+    function renderLetterGallery() {
+      const imgEl = document.getElementById('letterPhotoImg');
+      const hintEl = document.getElementById('letterPhotoHint');
+      const total = LETTER_PHOTOS.length;
+      imgEl.src = LETTER_PHOTOS[letterPhotoIndex];
+
+      if (finishedAllLetterPhotos) {
+        hintEl.textContent = `Foto ${letterPhotoIndex + 1} / ${total} — Tap lagi untuk buka pop-up`;
+      } else {
+        hintEl.textContent = `Foto ${letterPhotoIndex + 1} / ${total} — Tap untuk foto berikutnya`;
+      }
+    }
+
+    function handleRedLetterTap() {
+      playMusicOnce();
+      const envelopeCard = document.getElementById('envelopeCard');
+      const envelopeTapText = document.getElementById('envelopeTapText');
+      const galleryBox = document.getElementById('letterGalleryBox');
+
+      if (!letterOpened) {
+        envelopeTaps += 1;
+        envelopeCard.classList.remove('shake');
+        void envelopeCard.offsetWidth;
+        envelopeCard.classList.add('shake');
+
+        if (envelopeTaps < ENVELOPE_TAPS_NEEDED) {
+          envelopeTapText.textContent = `Tap-tap amplopnya sampai kebuka (${envelopeTaps} / ${ENVELOPE_TAPS_NEEDED})`;
+          return;
+        }
+
+        letterOpened = true;
+        letterPhotoIndex = 0;
+        finishedAllLetterPhotos = false;
+        envelopeCard.style.display = 'none';
+        galleryBox.classList.add('opened');
+        renderLetterGallery();
+        return;
+      }
+
+      if (letterPhotoIndex < LETTER_PHOTOS.length - 1) {
+        letterPhotoIndex += 1;
+        if (letterPhotoIndex === LETTER_PHOTOS.length - 1) {
+          finishedAllLetterPhotos = true;
+        }
+        renderLetterGallery();
+        return;
+      }
+
+      openNextPagePopup();
     }
 
     function openLetterPopup() {
@@ -859,26 +1034,7 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       goToSlide(12);
     }
 
-    let noClickCount = 0;
-    const teaseLines = [
-      'Eits, tombolnya kepleset.',
-      'Aku udah niat buatnya nih, masa gamau diliat?',
-      'klik tombol mau pliss.'
-    ];
-
     function openNextPagePopup() {
-      noClickCount = 0;
-      const btnYes = document.getElementById('btnYesNext');
-      const btnNo = document.getElementById('btnNoNext');
-      const tease = document.getElementById('nextPopupTease');
-
-      btnYes.style.transform = 'scale(1)';
-      btnNo.textContent = 'Nggak';
-      btnNo.style.transform = 'translate(0, 0) scale(1)';
-      btnNo.classList.remove('btn-open-letter');
-      btnNo.classList.add('btn-cancel-letter');
-      tease.textContent = '';
-
       nextPagePopup.classList.add('show');
     }
 
@@ -886,39 +1042,9 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       nextPagePopup.classList.remove('show');
     }
 
-    function teaseNoButton() {
-      const btnYes = document.getElementById('btnYesNext');
-      const btnNo = document.getElementById('btnNoNext');
-      const tease = document.getElementById('nextPopupTease');
-
-      if (noClickCount >= teaseLines.length) {
-        confirmGoHalaman3();
-        return;
-      }
-
-      tease.textContent = teaseLines[noClickCount];
-      noClickCount += 1;
-
-      const yesScale = 1 + noClickCount * 0.14;
-      const noScale = Math.max(0.72, 1 - noClickCount * 0.12);
-      const shiftX = (noClickCount % 2 === 0 ? -1 : 1) * (18 + noClickCount * 8);
-      const shiftY = noClickCount === 1 ? -14 : 14;
-
-      btnYes.style.transform = `scale(${yesScale})`;
-      btnNo.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(${noScale})`;
-
-      if (noClickCount === teaseLines.length) {
-        btnNo.textContent = 'Iya, mau!';
-        btnNo.style.transform = 'translate(0, 0) scale(1)';
-        btnNo.classList.remove('btn-cancel-letter');
-        btnNo.classList.add('btn-open-letter');
-      }
-    }
-
     function confirmGoHalaman3() {
       closeNextPagePopup();
       localStorage.setItem('genjrot_mau_lihat_lain', 'true');
-      localStorage.setItem('genjrot_sisa_tolak_popup', String(noClickCount));
       localStorage.setItem('genjrot_selesai_halaman2', 'true');
       localStorage.setItem('genjrot_waktu_halaman2', new Date().toISOString());
       finishNote.textContent = 'Menuju halaman 3...';
@@ -940,7 +1066,17 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
 
     function handleNext() {
       if (currentIndex === totalSlides - 1) {
-        openNextPagePopup();
+        if (!letterOpened) {
+          handleRedLetterTap();
+        } else if (letterPhotoIndex < LETTER_PHOTOS.length - 1) {
+          letterPhotoIndex += 1;
+          if (letterPhotoIndex === LETTER_PHOTOS.length - 1) {
+            finishedAllLetterPhotos = true;
+          }
+          renderLetterGallery();
+        } else {
+          openNextPagePopup();
+        }
       } else {
         moveSlide(1);
       }
