@@ -42,7 +42,6 @@
       position: relative;
     }
 
-    /* Overlay hangat agar kartu cerita lebih fokus */
     body::before {
       content: '';
       position: fixed;
@@ -52,7 +51,6 @@
       z-index: 0;
     }
 
-    /* Tombol Musik di pojok kiri atas */
     .music-toggle {
       position: fixed;
       top: 18px;
@@ -118,7 +116,6 @@
       font-weight: 700;
     }
 
-    /* Area Viewport Slide */
     .slider-viewport {
       position: relative;
       width: 100%;
@@ -159,7 +156,6 @@
       -webkit-user-drag: none;
     }
 
-    /* Kotak teks cerita di bawah foto */
     .story-caption {
       background: var(--cream);
       padding: 18px 22px;
@@ -187,7 +183,6 @@
       white-space: pre-line;
     }
 
-    /* Slide 15 & Penutup: full satu frame teks tanpa gambar */
     .slide.text-only-frame {
       justify-content: center;
       min-height: 430px;
@@ -220,7 +215,6 @@
       margin: 0 auto;
     }
 
-    /* Khusus Slide 16: 4 frame foto (grid 2x2) tanpa teks */
     .slide.photo-grid-frame {
       justify-content: center;
       min-height: 430px;
@@ -254,7 +248,6 @@
       -webkit-user-drag: none;
     }
 
-    /* Kontrol Navigasi Bawah */
     .slider-controls {
       display: flex;
       justify-content: space-between;
@@ -302,7 +295,6 @@
       background: var(--sage-hover);
     }
 
-    /* Titik Indikator */
     .dots {
       display: flex;
       gap: 5px;
@@ -337,7 +329,6 @@
       min-height: 22px;
     }
 
-    /* Pop up konfirmasi */
     .popup-overlay {
       position: fixed;
       inset: 0;
@@ -485,6 +476,7 @@
   <!-- Tombol Musik & Audio Latar -->
   <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">Musik: Off</button>
   <audio id="bgMusic" src="music2.mp3" loop preload="auto"></audio>
+  <audio id="slide6Music" src="music_slide6.mp3" preload="auto"></audio>
   <audio id="hihuSound" src="hihu.mp3" preload="auto"></audio>
 
   <main class="storybook-container">
@@ -649,7 +641,7 @@
           </div>
         </article>
 
-        <!-- Slide 15 (Full satu frame teks tanpa gambar) -->
+        <!-- Slide 15 -->
         <article class="slide text-only-frame">
           <div class="story-caption">
             <div class="caption-tag">ISI SURAT</div>
@@ -659,25 +651,17 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
           </div>
         </article>
 
-        <!-- Slide 16 (4 frame foto tanpa teks) -->
+        <!-- Slide 16 -->
         <article class="slide photo-grid-frame">
           <div class="photo-grid-4">
-            <div class="photo-frame">
-              <img src="foto16a.png" alt="Foto 1">
-            </div>
-            <div class="photo-frame">
-              <img src="foto16b.png" alt="Foto 2">
-            </div>
-            <div class="photo-frame">
-              <img src="foto16c.png" alt="Foto 3">
-            </div>
-            <div class="photo-frame">
-              <img src="foto16d.png" alt="Foto 4">
-            </div>
+            <div class="photo-frame"><img src="foto16a.png" alt="Foto 1"></div>
+            <div class="photo-frame"><img src="foto16b.png" alt="Foto 2"></div>
+            <div class="photo-frame"><img src="foto16c.png" alt="Foto 3"></div>
+            <div class="photo-frame"><img src="foto16d.png" alt="Foto 4"></div>
           </div>
         </article>
 
-        <!-- Slide 17 (Penutup full satu frame teks tanpa gambar) -->
+        <!-- Slide 17 -->
         <article class="slide text-only-frame">
           <div class="story-caption">
             <div class="caption-tag">Penutup</div>
@@ -708,26 +692,35 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
 
   <!-- Pop up konfirmasi sebelum ke halaman 3 di slide 17 -->
   <div class="popup-overlay" id="nextPagePopup">
-  <div class="popup-box">
-    <p id="nextPopupQuestion">Eh, masih ada satu hal kecil lagi nih dari aku. Mau lihat nggak?</p>
-    <p class="popup-tease" id="nextPopupTease"></p>
-    <div class="popup-actions" id="nextPopupActions">
-      <button class="btn-popup btn-open-letter" id="btnYesNext" type="button" onclick="confirmGoHalaman3()" style="display: none;">Iya, mau!</button>
-      <button class="btn-popup btn-cancel-letter" id="btnNoNext" type="button" onclick="teaseNoButton()">Nggak</button>
+    <div class="popup-box">
+      <p id="nextPopupQuestion">Eh, masih ada satu hal kecil lagi nih dari aku. Mau lihat nggak?</p>
+      <p class="popup-tease" id="nextPopupTease"></p>
+      <div class="popup-actions" id="nextPopupActions">
+        <button class="btn-popup btn-open-letter" id="btnYesNext" type="button" onclick="confirmGoHalaman3()" style="display: none;">Iya, mau!</button>
+        <button class="btn-popup btn-cancel-letter" id="btnNoNext" type="button" onclick="teaseNoButton()">Nggak</button>
+      </div>
     </div>
   </div>
-</div>
 
   <script>
+    const SLIDE_6_INDEX = 5;
+
     const bgMusic = document.getElementById('bgMusic');
+    const slide6Music = document.getElementById('slide6Music');
     const hihuSound = document.getElementById('hihuSound');
     const musicToggle = document.getElementById('musicToggle');
     const letterPopup = document.getElementById('letterPopup');
     const nextPagePopup = document.getElementById('nextPagePopup');
     const finishNote = document.getElementById('finishNote');
+
     let isMusicPlaying = false;
+    let pausedBgForSlide6 = false;
 
     function playMusicOnce() {
+      if (currentIndex === SLIDE_6_INDEX) {
+        slide6Music.play().catch(() => {});
+        return;
+      }
       if (isMusicPlaying) return;
       bgMusic.play().then(() => {
         isMusicPlaying = true;
@@ -736,6 +729,21 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
     }
 
     function toggleMusic() {
+      if (currentIndex === SLIDE_6_INDEX) {
+        if (!slide6Music.paused) {
+          slide6Music.pause();
+          pausedBgForSlide6 = false;
+          isMusicPlaying = false;
+          musicToggle.textContent = 'Musik: Off';
+        } else {
+          slide6Music.play().then(() => {
+            isMusicPlaying = true;
+            musicToggle.textContent = 'Musik: On';
+          }).catch(() => {});
+        }
+        return;
+      }
+
       if (isMusicPlaying) {
         bgMusic.pause();
         isMusicPlaying = false;
@@ -745,6 +753,33 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
           isMusicPlaying = true;
           musicToggle.textContent = 'Musik: On';
         }).catch(() => {});
+      }
+    }
+
+    function syncSlideAudio(index, previousIndex) {
+      const enteringSlide6 = index === SLIDE_6_INDEX && previousIndex !== SLIDE_6_INDEX;
+      const leavingSlide6 = previousIndex === SLIDE_6_INDEX && index !== SLIDE_6_INDEX;
+
+      if (enteringSlide6) {
+        if (!bgMusic.paused) {
+          pausedBgForSlide6 = true;
+          bgMusic.pause();
+        }
+        slide6Music.currentTime = 0;
+        slide6Music.play().then(() => {
+          isMusicPlaying = true;
+          musicToggle.textContent = 'Musik: On';
+        }).catch(() => {});
+      } else if (leavingSlide6) {
+        slide6Music.pause();
+        slide6Music.currentTime = 0;
+        if (pausedBgForSlide6) {
+          pausedBgForSlide6 = false;
+          bgMusic.play().then(() => {
+            isMusicPlaying = true;
+            musicToggle.textContent = 'Musik: On';
+          }).catch(() => {});
+        }
       }
     }
 
@@ -801,6 +836,8 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
         nextBtn.textContent = 'Berikutnya ›';
         nextBtn.classList.remove('btn-next-page');
       }
+
+      syncSlideAudio(currentIndex, prevIndex);
 
       if (currentIndex === 12 && prevIndex !== 12) {
         playHihuSound();
@@ -909,7 +946,6 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       }
     }
 
-    // Dukungan geser (swipe) di layar HP
     let startX = 0;
     let isDragging = false;
 
@@ -929,7 +965,6 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       isDragging = false;
     }, { passive: true });
 
-    // Dukungan tombol panah kiri/kanan di keyboard
     document.addEventListener('keydown', (e) => {
       if (letterPopup.classList.contains('show') || nextPagePopup.classList.contains('show')) return;
       if (e.key === 'ArrowRight') moveSlide(1);
