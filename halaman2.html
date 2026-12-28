@@ -337,7 +337,7 @@
       min-height: 22px;
     }
 
-    /* Pop up konfirmasi buka surat di slide 12 */
+    /* Pop up konfirmasi */
     .popup-overlay {
       position: fixed;
       inset: 0;
@@ -362,7 +362,7 @@
         0 18px 40px rgba(35, 22, 12, 0.38),
         inset 0 0 0 3px rgba(255, 250, 235, 0.8);
       text-align: center;
-      max-width: 360px;
+      max-width: 380px;
       width: 100%;
     }
 
@@ -375,10 +375,23 @@
       line-height: 1.5;
     }
 
+    .popup-tease {
+      font-family: 'Quicksand', sans-serif !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      opacity: 0.88;
+      margin-top: -12px !important;
+      margin-bottom: 18px !important;
+      min-height: 20px;
+    }
+
     .popup-actions {
+      position: relative;
       display: flex;
       gap: 12px;
       justify-content: center;
+      align-items: center;
+      min-height: 54px;
     }
 
     .btn-popup {
@@ -391,6 +404,7 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 0 rgba(92, 64, 40, 0.3);
+      transition: transform 0.2s ease, background 0.15s ease;
     }
 
     .btn-open-letter {
@@ -692,11 +706,24 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
     </div>
   </div>
 
+  <!-- Pop up konfirmasi sebelum ke halaman 3 di slide 17 -->
+  <div class="popup-overlay" id="nextPagePopup">
+  <div class="popup-box">
+    <p id="nextPopupQuestion">Eh, masih ada satu hal kecil lagi nih dari aku. Mau lihat nggak?</p>
+    <p class="popup-tease" id="nextPopupTease"></p>
+    <div class="popup-actions" id="nextPopupActions">
+      <button class="btn-popup btn-open-letter" id="btnYesNext" type="button" onclick="confirmGoHalaman3()" style="display: none;">Iya, mau!</button>
+      <button class="btn-popup btn-cancel-letter" id="btnNoNext" type="button" onclick="teaseNoButton()">Nggak</button>
+    </div>
+  </div>
+</div>
+
   <script>
     const bgMusic = document.getElementById('bgMusic');
     const hihuSound = document.getElementById('hihuSound');
     const musicToggle = document.getElementById('musicToggle');
     const letterPopup = document.getElementById('letterPopup');
+    const nextPagePopup = document.getElementById('nextPagePopup');
     const finishNote = document.getElementById('finishNote');
     let isMusicPlaying = false;
 
@@ -768,7 +795,7 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       prevBtn.disabled = currentIndex === 0;
 
       if (currentIndex === totalSlides - 1) {
-        nextBtn.textContent = 'Selesai';
+        nextBtn.textContent = 'Lanjut →';
         nextBtn.classList.add('btn-next-page');
       } else {
         nextBtn.textContent = 'Berikutnya ›';
@@ -795,6 +822,72 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
       goToSlide(12);
     }
 
+    let noClickCount = 0;
+    const teaseLines = [
+      'Eits, tombolnya kepleset.',
+      'Aku udah niat buatnya nih, masa gamau diliat?',
+      'klik tombol mau pliss.'
+    ];
+
+    function openNextPagePopup() {
+      noClickCount = 0;
+      const btnYes = document.getElementById('btnYesNext');
+      const btnNo = document.getElementById('btnNoNext');
+      const tease = document.getElementById('nextPopupTease');
+
+      btnYes.style.transform = 'scale(1)';
+      btnNo.textContent = 'Nggak';
+      btnNo.style.transform = 'translate(0, 0) scale(1)';
+      btnNo.classList.remove('btn-open-letter');
+      btnNo.classList.add('btn-cancel-letter');
+      tease.textContent = '';
+
+      nextPagePopup.classList.add('show');
+    }
+
+    function closeNextPagePopup() {
+      nextPagePopup.classList.remove('show');
+    }
+
+    function teaseNoButton() {
+      const btnYes = document.getElementById('btnYesNext');
+      const btnNo = document.getElementById('btnNoNext');
+      const tease = document.getElementById('nextPopupTease');
+
+      if (noClickCount >= teaseLines.length) {
+        confirmGoHalaman3();
+        return;
+      }
+
+      tease.textContent = teaseLines[noClickCount];
+      noClickCount += 1;
+
+      const yesScale = 1 + noClickCount * 0.14;
+      const noScale = Math.max(0.72, 1 - noClickCount * 0.12);
+      const shiftX = (noClickCount % 2 === 0 ? -1 : 1) * (18 + noClickCount * 8);
+      const shiftY = noClickCount === 1 ? -14 : 14;
+
+      btnYes.style.transform = `scale(${yesScale})`;
+      btnNo.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(${noScale})`;
+
+      if (noClickCount === teaseLines.length) {
+        btnNo.textContent = 'Iya, mau!';
+        btnNo.style.transform = 'translate(0, 0) scale(1)';
+        btnNo.classList.remove('btn-cancel-letter');
+        btnNo.classList.add('btn-open-letter');
+      }
+    }
+
+    function confirmGoHalaman3() {
+      closeNextPagePopup();
+      localStorage.setItem('genjrot_mau_lihat_lain', 'true');
+      localStorage.setItem('genjrot_sisa_tolak_popup', String(noClickCount));
+      localStorage.setItem('genjrot_selesai_halaman2', 'true');
+      localStorage.setItem('genjrot_waktu_halaman2', new Date().toISOString());
+      finishNote.textContent = 'Menuju halaman 3...';
+      window.location.href = 'halaman3.html';
+    }
+
     function goToSlide(index) {
       currentIndex = Math.max(0, Math.min(index, totalSlides - 1));
       updateSlider();
@@ -810,9 +903,7 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
 
     function handleNext() {
       if (currentIndex === totalSlides - 1) {
-        localStorage.setItem('genjrot_selesai_cerita', 'true');
-        localStorage.setItem('genjrot_waktu_selesai', new Date().toISOString());
-        finishNote.textContent = 'Cerita telah selesai. Terima kasih sudah mendengarkan.';
+        openNextPagePopup();
       } else {
         moveSlide(1);
       }
@@ -840,7 +931,7 @@ Jadi, tak apa kalau kamu tetap ingin betah di kamarmu dan menikmati duniamu send
 
     // Dukungan tombol panah kiri/kanan di keyboard
     document.addEventListener('keydown', (e) => {
-      if (letterPopup.classList.contains('show')) return;
+      if (letterPopup.classList.contains('show') || nextPagePopup.classList.contains('show')) return;
       if (e.key === 'ArrowRight') moveSlide(1);
       if (e.key === 'ArrowLeft') moveSlide(-1);
     });
