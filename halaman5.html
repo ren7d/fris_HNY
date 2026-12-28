@@ -175,6 +175,7 @@
       align-items: flex-start;
       justify-content: flex-end;
       padding: 20px 26px;
+      pointer-events: none;
     }
 
     .pet-avatar {
@@ -399,7 +400,7 @@
     </div>
 
     <div class="room-stage" id="roomStage" onclick="petTap()">
-      <img src="C1.png" alt="Genjrot" class="pet-avatar" id="petAvatar">
+      <img src="Genjrot_awal.png" alt="Genjrot" class="pet-avatar" id="petAvatar">
       <div class="pet-bubble" id="petBubble">Tap aku buat main atau kasih tomat!</div>
     </div>
 
@@ -438,13 +439,23 @@
   </main>
 
   <script>
-    // Isi URL Cloudflare Worker kamu di sini untuk mengaktifkan AI bebas
+    // Isi URL Cloudflare Worker kamu (contoh: 'https://curly-king-983c.<subdomain>.workers.dev')
     const GENJROT_AI_URL = 'https://curly-king-983c.rendradwi395.workers.dev/';
+
+    const PET_SPRITES = {
+      idle: 'Genjrot_awal.png',
+      eat: 'Genjrot_makan.png',
+      play: 'Genjrot_main.png',
+      sleep: 'Genjrot_tidur.png',
+    };
+    const SPRITE_FALLBACK = 'C1.png';
 
     const STORAGE_KEY = 'genjrot_pou_state_v1';
     const CHAT_STORAGE_KEY = 'genjrot_chat_log_v1';
     const defaultState = { hunger: 75, happy: 80, energy: 70, sleeping: false };
     let state = { ...defaultState };
+    let avatarTimer = null;
+    let avatarLockUntil = 0;
 
     const bgMusic = document.getElementById('bgMusic');
     const musicToggle = document.getElementById('musicToggle');
@@ -453,6 +464,29 @@
     const chatLogEl = document.getElementById('chatLog');
     const chatFormEl = document.getElementById('chatForm');
     const chatInputEl = document.getElementById('chatInput');
+    const petAvatarEl = document.getElementById('petAvatar');
+
+    function setAvatarSrc(src) {
+      if (!petAvatarEl) return;
+      console.log('[Genjrot sprite]', src, 'locked:', Date.now() < avatarLockUntil);
+      petAvatarEl.src = src;
+    }
+
+    function syncAvatarByState() {
+      if (Date.now() < avatarLockUntil) return;
+      setAvatarSrc(state.sleeping ? PET_SPRITES.sleep : PET_SPRITES.idle);
+    }
+
+    function flashAvatar(mode, durationMs = 1200) {
+      if (!petAvatarEl) return;
+      clearTimeout(avatarTimer);
+      avatarLockUntil = Date.now() + durationMs;
+      setAvatarSrc(PET_SPRITES[mode] || PET_SPRITES.idle);
+      avatarTimer = setTimeout(() => {
+        avatarLockUntil = 0;
+        syncAvatarByState();
+      }, durationMs);
+    }
 
     function playMusicOnce() {
       if (isMusicPlaying) return;
@@ -495,11 +529,11 @@
     }
 
     function bounceAvatar() {
-      const av = document.getElementById('petAvatar');
-      av.classList.remove('bounce');
-      void av.offsetWidth;
-      av.classList.add('bounce');
-      setTimeout(() => av.classList.remove('bounce'), 280);
+      if (!petAvatarEl) return;
+      petAvatarEl.classList.remove('bounce');
+      void petAvatarEl.offsetWidth;
+      petAvatarEl.classList.add('bounce');
+      setTimeout(() => petAvatarEl.classList.remove('bounce'), 280);
     }
 
     function renderStats() {
@@ -522,6 +556,8 @@
       else if (avg >= 75) moodBadge.textContent = 'Mood: Ceria Pol';
       else if (avg >= 45) moodBadge.textContent = 'Mood: Hangat';
       else moodBadge.textContent = 'Mood: Butuh Perhatian';
+
+      syncAvatarByState();
     }
 
     function setBubble(text) {
@@ -535,6 +571,7 @@
       state.happy = clamp(state.happy + 5);
       spawnFloat('🍅');
       bounceAvatar();
+      flashAvatar('eat', 1200);
       setBubble('Nyam! Tomat kebun merahnya manis.');
       saveState();
       renderStats();
@@ -549,6 +586,7 @@
       state.hunger = clamp(state.hunger - 5);
       spawnFloat('🌹');
       bounceAvatar();
+      flashAvatar('play', 1200);
       setBubble('Asik! Mawar merahnya bikin semangat.');
       saveState();
       renderStats();
@@ -556,6 +594,8 @@
 
     function toggleSleep() {
       playMusicOnce();
+      clearTimeout(avatarTimer);
+      avatarLockUntil = 0;
       state.sleeping = !state.sleeping;
       setBubble(state.sleeping ? 'Zzz... energi mulai terisi.' : 'Selamat pagi! Siap main lagi.');
       saveState();
@@ -568,12 +608,15 @@
       state.happy = clamp(state.happy + 4);
       spawnFloat('❤️');
       bounceAvatar();
+      flashAvatar('play', 650);
       setBubble('Hehe, genjrot seneng di-tap.');
       saveState();
       renderStats();
     }
 
     function resetPet() {
+      clearTimeout(avatarTimer);
+      avatarLockUntil = 0;
       state = { ...defaultState };
       saveState();
       renderStats();
@@ -606,7 +649,7 @@
       if (msg.includes('laper') || msg.includes('makan') || msg.includes('tomat')) {
         return `Kenyangku ${state.hunger}/100. Tomat kebun merah selalu bikin semangat.`;
       }
-      if (msg.includes('lili') || msg.includes('surat') || msg.includes('hihu')) {
+      if (msg.includes('surat') || msg.includes('hihu')) {
         return 'HIHUU!! Suratnya sempat kebalik, tapi isinya tetap hangat.';
       }
       if (msg.includes('1118') || msg.includes('kode') || msg.includes('stream')) {
@@ -692,6 +735,20 @@
     }, 6000);
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (petAvatarEl) {
+        petAvatarEl.addEventListener('error', () => {
+          if (petAvatarEl.getAttribute('src') !== SPRITE_FALLBACK) {
+            console.warn('[Genjrot sprite fallback]', petAvatarEl.getAttribute('src'));
+            petAvatarEl.src = SPRITE_FALLBACK;
+          }
+        });
+      }
+
+      Object.values(PET_SPRITES).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved) state = { ...defaultState, ...saved };
       renderStats();
