@@ -15,6 +15,7 @@
       --crimson-mid: #b33931;
       --crimson-light: #e06a5b;
       --leaf: #4f7a58;
+      --water: #3f88a8;
       --gold: #e6b86a;
     }
 
@@ -129,8 +130,8 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
     }
 
@@ -138,13 +139,13 @@
       background: #fffaf9;
       border: 2px solid var(--crimson-light);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 10px;
     }
 
     .stat-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -166,6 +167,7 @@
     .fill-hunger { background: #d9483b; }
     .fill-happy { background: #e09f3e; }
     .fill-energy { background: #4f7a58; }
+    .fill-clean { background: #3f88a8; }
 
     .room-stage {
       position: relative;
@@ -238,8 +240,8 @@
 
     .controls-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -248,9 +250,9 @@
       color: #fff8f6;
       border: 2px solid var(--crimson-dark);
       border-radius: 16px;
-      padding: 12px 10px;
+      padding: 12px 6px;
       font-family: 'Quicksand', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 0 rgba(92, 24, 22, 0.35);
@@ -259,6 +261,10 @@
 
     .btn-action:active {
       transform: translateY(2px);
+    }
+
+    .btn-action.bath {
+      background: linear-gradient(180deg, #5ba4c2 0%, var(--water) 100%);
     }
 
     .btn-action.secondary {
@@ -385,10 +391,142 @@
       cursor: pointer;
     }
 
+    /* ================= POP-UP PILIHAN PERMAINAN ================= */
+    .game-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 8, 8, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .game-modal-overlay.show {
+      display: flex;
+    }
+
+    .game-modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+      border: 3.5px solid var(--crimson-mid);
+      border-radius: 24px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(18, 4, 4, 0.55);
+    }
+
+    .game-modal-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .game-modal-sub {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+
+    .game-choice-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .game-choice-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--crimson-dark);
+      background: #fffaf9;
+      color: var(--crimson-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 0 rgba(92, 24, 22, 0.2);
+    }
+
+    .game-choice-btn:hover {
+      background: #ffe8e3;
+    }
+
+    .mini-game-area {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      background: #fffaf9;
+      border: 2px solid var(--crimson-light);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .mini-game-area.active {
+      display: block;
+    }
+
+    .mini-btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .mini-opt-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--crimson-mid);
+      background: #ffffff;
+      color: var(--crimson-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-opt-btn:hover {
+      background: #ffe5e0;
+    }
+
+    .catch-arena {
+      position: relative;
+      height: 150px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffe9e4 0%, #f7cfc8 100%);
+      border: 2px dashed var(--crimson-light);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .catch-target {
+      position: absolute;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease;
+    }
+
+    .game-result-text {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 22px;
+      color: var(--crimson-mid);
+    }
+
     @media (max-width: 560px) {
       .stats-grid,
       .controls-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
       .room-stage {
         height: 235px;
@@ -432,6 +570,10 @@
         <div class="stat-label"><span>✨ Energi</span><span id="energyVal">70</span></div>
         <div class="bar-track"><div class="bar-fill fill-energy" id="energyBar" style="width:70%"></div></div>
       </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>🫧 Bersih</span><span id="cleanVal">80</span></div>
+        <div class="bar-track"><div class="bar-fill fill-clean" id="cleanBar" style="width:80%"></div></div>
+      </div>
     </div>
 
     <div class="room-stage" id="roomStage" onclick="petTap()">
@@ -441,7 +583,8 @@
 
     <div class="controls-row">
       <button class="btn-action" type="button" onclick="feedPet()">🍅 Kasih Tomat</button>
-      <button class="btn-action" type="button" onclick="playPet()">🌹 Ajak Main</button>
+      <button class="btn-action" type="button" onclick="openPlayMenu()">🌹 Ajak Main</button>
+      <button class="btn-action bath" type="button" onclick="bathPet()">🫧 Mandi</button>
       <button class="btn-action secondary" type="button" id="sleepBtn" onclick="toggleSleep()">🌙 Tidur</button>
     </div>
 
@@ -460,7 +603,7 @@
       <div class="quick-chips">
         <button type="button" class="chip-btn" onclick="sendQuickChat('Kamu laper nggak?')">Kamu laper nggak?</button>
         <button type="button" class="chip-btn" onclick="sendQuickChat('Cerita soal surat hihu')">Surat HIHU</button>
-        <button type="button" class="chip-btn" onclick="sendQuickChat('Kodenya apaan sih?')">Kode 11182025</button>
+        <button type="button" class="chip-btn" onclick="sendQuickChat('Kodenya apaan sih?')">Kode 11172025</button>
         <button type="button" class="chip-btn" onclick="sendQuickChat('Gombalin dong')">Gombalin dong</button>
       </div>
 
@@ -473,8 +616,68 @@
     </section>
   </main>
 
+  <!-- Pop-up Pilihan Permainan -->
+  <div class="game-modal-overlay" id="playModal" onclick="if(event.target===this) closePlayMenu()">
+    <div class="game-modal-box">
+      <h2 class="game-modal-title" id="gameModalTitle">Mau Main Apa?</h2>
+      <p class="game-modal-sub" id="gameModalSub">Pilih satu mini game bareng Genjrot!</p>
+
+      <div class="game-choice-list" id="gameChoiceList">
+        <button type="button" class="game-choice-btn" onclick="startMiniGame('guess')">
+          <span>🎲 Tebak Angka (1–5)</span>
+          <span>+Senang</span>
+        </button>
+        <button type="button" class="game-choice-btn" onclick="startMiniGame('suit')">
+          <span>✊ Suit Bareng Genjrot</span>
+          <span>+Senang</span>
+        </button>
+        <button type="button" class="game-choice-btn" onclick="startMiniGame('catch')">
+          <span>🍅 Tangkap Tomat (8 dtk)</span>
+          <span>+Bonus</span>
+        </button>
+      </div>
+
+      <!-- Area Game: Tebak Angka -->
+      <div class="mini-game-area" id="gameGuess">
+        <p>Genjrot lagi nyimpen angka <strong>1 sampai 5</strong>. Tebak yuk!</p>
+        <div class="mini-btn-row">
+          <button type="button" class="mini-opt-btn" onclick="playGuess(1)">1</button>
+          <button type="button" class="mini-opt-btn" onclick="playGuess(2)">2</button>
+          <button type="button" class="mini-opt-btn" onclick="playGuess(3)">3</button>
+          <button type="button" class="mini-opt-btn" onclick="playGuess(4)">4</button>
+          <button type="button" class="mini-opt-btn" onclick="playGuess(5)">5</button>
+        </div>
+        <div class="game-result-text" id="guessResult"></div>
+      </div>
+
+      <!-- Area Game: Suit -->
+      <div class="mini-game-area" id="gameSuit">
+        <p>Pilih jurusmu lawan Genjrot!</p>
+        <div class="mini-btn-row">
+          <button type="button" class="mini-opt-btn" onclick="playSuit('batu')">✊ Batu</button>
+          <button type="button" class="mini-opt-btn" onclick="playSuit('gunting')">✌️ Gunting</button>
+          <button type="button" class="mini-opt-btn" onclick="playSuit('kertas')">🖐️ Kertas</button>
+        </div>
+        <div class="game-result-text" id="suitResult"></div>
+      </div>
+
+      <!-- Area Game: Tangkap Tomat -->
+      <div class="mini-game-area" id="gameCatch">
+        <p>Skor: <strong id="catchScore">0</strong> • Waktu: <strong id="catchTime">8</strong> dtk</p>
+        <div class="catch-arena" id="catchArena">
+          <span class="catch-target" id="catchTarget" onclick="hitTomato()">🍅</span>
+        </div>
+        <div class="game-result-text" id="catchResult"></div>
+      </div>
+
+      <div class="mini-btn-row">
+        <button type="button" class="btn-link" id="backToMenuBtn" style="display:none;" onclick="showGameChoices()">‹ Pilih Game Lain</button>
+        <button type="button" class="btn-link" onclick="closePlayMenu()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Isi URL Cloudflare Worker kamu (contoh: 'https://curly-king-983c.<subdomain>.workers.dev')
     const GENJROT_AI_URL = 'https://curly-king-983c.rendradwi395.workers.dev/';
 
     const MUSIC_TRACKS = [
@@ -490,13 +693,14 @@
       idle: 'Genjrot_awal.png',
       eat: 'Genjrot_makan.png',
       play: 'Genjrot_main.png',
+      bath: 'genjrot_mandi.png',
       sleep: 'Genjrot_tidur.png',
     };
     const SPRITE_FALLBACK = 'C1.png';
 
     const STORAGE_KEY = 'genjrot_pou_state_v1';
     const CHAT_STORAGE_KEY = 'genjrot_chat_log_v1';
-    const defaultState = { hunger: 75, happy: 80, energy: 70, sleeping: false };
+    const defaultState = { hunger: 75, happy: 80, energy: 70, clean: 80, sleeping: false };
     let state = { ...defaultState };
     let avatarTimer = null;
     let avatarLockUntil = 0;
@@ -513,7 +717,6 @@
 
     function setAvatarSrc(src) {
       if (!petAvatarEl) return;
-      console.log('[Genjrot sprite]', src, 'locked:', Date.now() < avatarLockUntil);
       petAvatarEl.src = src;
     }
 
@@ -612,17 +815,19 @@
       document.getElementById('hungerVal').textContent = state.hunger;
       document.getElementById('happyVal').textContent = state.happy;
       document.getElementById('energyVal').textContent = state.energy;
+      document.getElementById('cleanVal').textContent = state.clean;
 
       document.getElementById('hungerBar').style.width = `${state.hunger}%`;
       document.getElementById('happyBar').style.width = `${state.happy}%`;
       document.getElementById('energyBar').style.width = `${state.energy}%`;
+      document.getElementById('cleanBar').style.width = `${state.clean}%`;
 
       const stage = document.getElementById('roomStage');
       const sleepBtn = document.getElementById('sleepBtn');
       stage.classList.toggle('sleeping', state.sleeping);
       sleepBtn.textContent = state.sleeping ? '☀️ Bangunkan' : '🌙 Tidur';
 
-      const avg = (state.hunger + state.happy + state.energy) / 3;
+      const avg = (state.hunger + state.happy + state.energy + state.clean) / 4;
       const moodBadge = document.getElementById('moodBadge');
       if (state.sleeping) moodBadge.textContent = 'Mood: Lagi Bobo';
       else if (avg >= 75) moodBadge.textContent = 'Mood: Ceria Pol';
@@ -641,6 +846,7 @@
       if (state.sleeping) return setBubble('Bangunin dulu sebelum makan tomat.');
       state.hunger = clamp(state.hunger + 18);
       state.happy = clamp(state.happy + 5);
+      state.clean = clamp(state.clean - 4);
       spawnFloat('🍅');
       bounceAvatar();
       flashAvatar('eat', 1200);
@@ -649,17 +855,18 @@
       renderStats();
     }
 
-    function playPet() {
+    function bathPet() {
       playMusicOnce();
-      if (state.sleeping) return setBubble('Lagi tidur, jangan diganggu dulu.');
-      if (state.energy < 10) return setBubble('Capek banget, tidur dulu yuk.');
-      state.happy = clamp(state.happy + 18);
-      state.energy = clamp(state.energy - 10);
-      state.hunger = clamp(state.hunger - 5);
-      spawnFloat('🌹');
+      if (state.sleeping) return setBubble('Bangunin dulu sebelum mandi ya!');
+      state.clean = clamp(state.clean + 28);
+      state.happy = clamp(state.happy + 8);
+      state.energy = clamp(state.energy - 3);
+      spawnFloat('🫧');
+      setTimeout(() => spawnFloat('🧼'), 140);
+      setTimeout(() => spawnFloat('✨'), 280);
       bounceAvatar();
-      flashAvatar('play', 1200);
-      setBubble('Asik! Mawar merahnya bikin semangat.');
+      flashAvatar('bath', 1800);
+      setBubble('Segerr! Genjrot jadi wangi & bersih.');
       saveState();
       renderStats();
     }
@@ -695,6 +902,146 @@
       setBubble('Stat direset ke awal.');
     }
 
+    /* ================= LOGIKA POP-UP MINI GAME ================= */
+    const playModal = document.getElementById('playModal');
+    const gameChoiceList = document.getElementById('gameChoiceList');
+    const backToMenuBtn = document.getElementById('backToMenuBtn');
+    const gameModalTitle = document.getElementById('gameModalTitle');
+    const gameModalSub = document.getElementById('gameModalSub');
+    let catchTimerId = null;
+    let catchScore = 0;
+    let catchLeft = 8;
+
+    function openPlayMenu() {
+      playMusicOnce();
+      if (state.sleeping) return setBubble('Lagi tidur, jangan diganggu dulu.');
+      if (state.energy < 10) return setBubble('Capek banget, tidur dulu yuk.');
+      showGameChoices();
+      playModal.classList.add('show');
+    }
+
+    function closePlayMenu() {
+      clearInterval(catchTimerId);
+      catchTimerId = null;
+      playModal.classList.remove('show');
+    }
+
+    function showGameChoices() {
+      clearInterval(catchTimerId);
+      catchTimerId = null;
+      gameModalTitle.textContent = 'Mau Main Apa?';
+      gameModalSub.textContent = 'Pilih satu mini game bareng Genjrot!';
+      gameChoiceList.style.display = 'grid';
+      backToMenuBtn.style.display = 'none';
+      document.querySelectorAll('.mini-game-area').forEach((el) => el.classList.remove('active'));
+    }
+
+    function applyPlayReward(happyGain, msg) {
+      state.happy = clamp(state.happy + happyGain);
+      state.energy = clamp(state.energy - 6);
+      state.hunger = clamp(state.hunger - 3);
+      state.clean = clamp(state.clean - 4);
+      spawnFloat('🌹');
+      bounceAvatar();
+      flashAvatar('play', 1200);
+      setBubble(msg);
+      saveState();
+      renderStats();
+    }
+
+    function startMiniGame(type) {
+      gameChoiceList.style.display = 'none';
+      backToMenuBtn.style.display = 'inline-block';
+      document.querySelectorAll('.mini-game-area').forEach((el) => el.classList.remove('active'));
+
+      if (type === 'guess') {
+        gameModalTitle.textContent = '🎲 Tebak Angka';
+        gameModalSub.textContent = 'Tebak yang ada di pikiran Genjrot!';
+        document.getElementById('guessResult').textContent = '';
+        document.getElementById('gameGuess').classList.add('active');
+      } else if (type === 'suit') {
+        gameModalTitle.textContent = '✊ Suit Bareng Genjrot';
+        gameModalSub.textContent = 'Batu, gunting, atau kertas?';
+        document.getElementById('suitResult').textContent = '';
+        document.getElementById('gameSuit').classList.add('active');
+      } else if (type === 'catch') {
+        gameModalTitle.textContent = '🍅 Tangkap Tomat';
+        gameModalSub.textContent = 'Klik tomatnya secepat mungkin!';
+        document.getElementById('gameCatch').classList.add('active');
+        startCatchGame();
+      }
+    }
+
+    function playGuess(num) {
+      const secret = Math.floor(Math.random() * 5) + 1;
+      const resEl = document.getElementById('guessResult');
+      if (num === secret) {
+        resEl.textContent = `Bener! Angkanya ${secret}. +18 Senang!`;
+        applyPlayReward(18, `Jago! Tebakanmu tepat di angka ${secret}.`);
+      } else {
+        resEl.textContent = `Hampir! Genjrot pilih ${secret}, kamu ${num}. +10 Senang.`;
+        applyPlayReward(10, `Hehe aku pilih ${secret}, main lagi yuk!`);
+      }
+    }
+
+    function playSuit(userPick) {
+      const opts = ['batu', 'gunting', 'kertas'];
+      const botPick = opts[Math.floor(Math.random() * opts.length)];
+      const resEl = document.getElementById('suitResult');
+      if (userPick === botPick) {
+        resEl.textContent = `Seri! Sama-sama ${botPick}. +10 Senang.`;
+        applyPlayReward(10, `Wah seri sama-sama ${botPick}!`);
+      } else if (
+        (userPick === 'batu' && botPick === 'gunting') ||
+        (userPick === 'gunting' && botPick === 'kertas') ||
+        (userPick === 'kertas' && botPick === 'batu')
+      ) {
+        resEl.textContent = `Menang! Genjrot keluarin ${botPick}. +20 Senang!`;
+        applyPlayReward(20, `Aduh kalah dari ${userPick}-mu! Seru!`);
+      } else {
+        resEl.textContent = `Genjrot menang (${botPick}). +8 Senang!`;
+        applyPlayReward(8, `Yeay ${botPick}-ku menang! Coba lagi dong.`);
+      }
+    }
+
+    function moveTomato() {
+      const target = document.getElementById('catchTarget');
+      target.style.left = `${16 + Math.random() * 68}%`;
+      target.style.top = `${22 + Math.random() * 58}%`;
+    }
+
+    function startCatchGame() {
+      clearInterval(catchTimerId);
+      catchScore = 0;
+      catchLeft = 8;
+      document.getElementById('catchScore').textContent = catchScore;
+      document.getElementById('catchTime').textContent = catchLeft;
+      document.getElementById('catchResult').textContent = '';
+      moveTomato();
+
+      catchTimerId = setInterval(() => {
+        catchLeft -= 1;
+        document.getElementById('catchTime').textContent = Math.max(0, catchLeft);
+        if (catchLeft <= 0) {
+          clearInterval(catchTimerId);
+          catchTimerId = null;
+          const reward = Math.min(25, 6 + catchScore * 2);
+          document.getElementById('catchResult').textContent = `Selesai! Dapat ${catchScore} tomat (+${reward} Senang).`;
+          applyPlayReward(reward, `Mantap, dapet ${catchScore} tomat segar!`);
+        } else {
+          moveTomato();
+        }
+      }, 1000);
+    }
+
+    function hitTomato() {
+      if (catchLeft <= 0) return;
+      catchScore += 1;
+      document.getElementById('catchScore').textContent = catchScore;
+      moveTomato();
+    }
+
+    /* ================= CHAT AI GENJROT ================= */
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
@@ -724,8 +1071,8 @@
       if (msg.includes('surat') || msg.includes('hihu')) {
         return 'HIHUU!! Suratnya sempat kebalik, tapi isinya tetap hangat.';
       }
-      if (msg.includes('1118') || msg.includes('kode') || msg.includes('stream')) {
-        return '11182025 tuh hari pertama mulai stream yang susah dilupain.';
+      if (msg.includes('1117') || msg.includes('kode') || msg.includes('stream')) {
+        return '11172025 tuh hari pertama mulai stream yang susah dilupain.';
       }
       return pickRandom([
         `Aku dengerin kok soal "${rawText}". Coba cek lagi koneksi AI-nya kalau mau jawab lebih bebas.`,
@@ -743,8 +1090,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             message: userText,
-            history,
-            pouState: state,
+            history: history.slice(-10),
+            pouState: {
+              ...state,
+              track: musicSelect ? musicSelect.value : 'music2.mp3',
+            },
           }),
         });
         const data = await res.json();
@@ -804,6 +1154,7 @@
         state.hunger = clamp(state.hunger - 2);
         state.happy = clamp(state.happy - 2);
         state.energy = clamp(state.energy - 1);
+        state.clean = clamp(state.clean - 1);
       }
       saveState();
       renderStats();
@@ -813,7 +1164,6 @@
       if (petAvatarEl) {
         petAvatarEl.addEventListener('error', () => {
           if (petAvatarEl.getAttribute('src') !== SPRITE_FALLBACK) {
-            console.warn('[Genjrot sprite fallback]', petAvatarEl.getAttribute('src'));
             petAvatarEl.src = SPRITE_FALLBACK;
           }
         });
